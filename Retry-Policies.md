@@ -11,7 +11,7 @@ var policy = new RetryPolicy();
 Once you have created a new RetryPolicy instance, it can be configured by setting one or more of its properties as follows:
 
 ### MaxRetries Property ###
-* Description: The maximum number of retries to attempt before throwing a `MaxRetryCountExceeded` exception.
+* Description: The maximum number of retries to attempt before throwing a `MaxRetryCountExceededException` exception.
 * Default: `0` (attempt to invoke _once_, no retries)
 * Constraints: `value >= 0`
 
