@@ -1,7 +1,7 @@
 # Retry Policies #
 
 ## Overview ##
-The behavior of `Proteus.Retry` when invoking your method is governed by the application of a specific _retry policy_ (an instance of the `Proteus.RetryPolicy` class) that is configured and then applied to the retry instance before the invocation of your specific method.  This `RetryPolicy` enables control over the number of retries to attempt before failure, the maximum time-out for each retry attempt, and other behaviors of the retry process.
+The behavior of `Proteus.Retry` when invoking your method is governed by the application of a specific _retry policy_ (an instance of the `Proteus.RetryPolicy` class) that is configured and then applied to the retry instance before the invocation of your specific method.  This `RetryPolicy` enables control over the number of retries to attempt before failure, the maximum time-out for all combined retry attempts, and other behaviors of the retry process.
 
 ## Creating a RetryPolicy Instance ##
 To create an instance of `RetryPolicy`, simply call `new` on its default constructor:
@@ -127,7 +127,7 @@ policy.RegisterRetriableException<ArgumentException>();
 ```
 
 #### Determining Whether an Exception is Registered ####
-In order that you can determine with certainty whether or not a specific Exception instance or Exception type is considered 'expected' (retriable), `RetryPolicy` provides two methods can be used to interrogate its exception handling configuration at runtime as follows:
+In order that you can determine with certainty whether or not a specific Exception instance or Exception type is considered 'expected' (retriable), `RetryPolicy` provides two methods that can be used to interrogate its exception handling configuration at runtime as follows:
 
 ```csharp
 //if the instance of the exception is a type that is registered...
@@ -145,24 +145,6 @@ if (policy.IsRetriableException<IOException>())
 
 These two methods fully respect the current setting of the `.IgnoreInheritanceForRetryExceptions` property so they can be used to interrogate the exact manner in which an exception can be expected to be processed by `Proteus.Retry`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Applying RetryPolicy to a Retry Instance ##
 Once created and configured, a `RetryPolicy` can be applied to an instance of the `Retry` class either via its constructor or by setting the `.Policy` property on the `Retry` class.  There is no functional difference between these two patterns, each is provided to suit your own style of coding.
 
@@ -175,7 +157,7 @@ var retry = new Retry(policy);
 ```
 
 
-### Example: Settign RetryPolicy via the Policy Property ###
+### Example: Setting RetryPolicy via the Policy Property ###
 ```csharp
 var policy = new RetryPolicy();
 var retry = new Retry();
