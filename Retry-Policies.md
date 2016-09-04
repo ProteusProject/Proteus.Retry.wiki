@@ -1,5 +1,3 @@
-# Retry Policies #
-
 ## Overview ##
 The behavior of `Proteus.Retry` when invoking your method is governed by the application of a specific _retry policy_ (an instance of the `Proteus.RetryPolicy` class) that is configured and then applied to the retry instance before the invocation of your specific method.  This `RetryPolicy` enables control over the number of retries to attempt before failure, the maximum time-out for all combined retry attempts, and other behaviors of the retry process.
 
