@@ -61,7 +61,7 @@ var result = retry.Invoke(() => myService.DoWork(200));
 ```
 
 ## Understanding Retry Program Flow ##
-Its important to understand that `Retry` does not _inherently_ attempt to perform retries on e.g., background or other threads (although its entirely supported to invoke the _entirety_ of `Retry` on other threads; see [Working wth Threading and Async]() for more detail).
+Its important to understand that `Retry` does not _inherently_ attempt to perform retries on e.g., background or other threads (although its entirely supported to invoke the _entirety_ of `Retry` on other threads; see [Working wth Threading and Async Methods](https://github.com/ProteusProject/Proteus.Retry/wiki/Working-with-Threads-and-Async-Methods) for more detail).
 
 When using `Retry` to invoke your method, _no matter how many times your method invocation is retried_, one of the following will be the (eventual) result:
 
