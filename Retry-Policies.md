@@ -23,22 +23,22 @@ policy.MaxRetries = 10; //retry up to 10 times before failing
 
 ### MaxRetryDuration Property ###
 * Description: The maximum duration permitted for _all_ combined retry attempts before throwing a `MaxRetryDurationExpiredException` exception.
-* Default: `TimeSpan.FromSeconnds(0)` (the retry process is given infinite time to complete all attempts)
+* Default: `TimeSpan.FromSeconds(0)` (the retry process is given infinite time to complete all attempts)
 * Constraints: none
 
 Usage
 ```csharp
-policy.MaxRetryDuration = TimeSpan.FromSeconnds(10); //all retry attempts will have a combined 10s to complete before failing
+policy.MaxRetryDuration = TimeSpan.FromSeconds(10); //all retry attempts will have a combined 10s to complete before failing
 ```
 ### RetryDelayInterval Property ###
 * Description: The duration to delay/pause between successive retry attempts.
-* Default: `TimeSpan.FromSeconnds(0)` (subsequent attempts are immediate)
+* Default: `TimeSpan.FromSeconds(0)` (subsequent attempts are immediate)
 * Constraints: none
 * Note: this value will be overridden if `RetryDelayIntervalProvider` is non-null (see _RetryDelayIntervalProvider Property_ below)
 
 Usage
 ```csharp
-policy.RetryDelayInterval = TimeSpan.FromSeconnds(10); //pause 10s between successive retry attempts
+policy.RetryDelayInterval = TimeSpan.FromSeconds(10); //pause 10s between successive retry attempts
 ```
 
 ### RetryDelayIntervalProvider Property ###
@@ -52,7 +52,7 @@ Usage
     This sample class doubles the returned delay interval each time its
     called, permitting a steadily increasing 'back-off' interval so that
     e.g. a remote service is not 'swamped' by rapid-fire successive
-    retry attempts but is instead given 'breating room' to stabilize
+    retry attempts but is instead given 'breathing room' to stabilize
     before its called again by Proteus.Retry.
 
     Delays between successive retries will be 1, 2, 4, 8, 16, 32, etc. seconds
@@ -79,7 +79,7 @@ public class DoublingRetryDelayIntervalProvider
 var doublingProvider = new DoublingRetryDelayIntervalProvider();
 
 var policy = new RetryPolicy();
-policy.RetryDelayIntervalProvder = doublingProvider.DoublePriorInterval();
+policy.RetryDelayIntervalProvider = doublingProvider.DoublePriorInterval();
 ```
 
 ### Controlling Exception Handling Retry Behavior ###
@@ -107,10 +107,10 @@ policy.RegisterRetriableExceptions(retriableExceptions);
 Note that both of these exception registration methods will throw an exception if the types passed to them do not derive from `System.Exception`.
 
 #### Handling Exception Inheritance Hierarchies ####
-By default, `Proteus.Retry` will take into account the _inheritance hierarchy_ for registered exceptions, meaning that all subclasses of any registered exception(s) are considered to be registered as well.  This grants you wide lattitude in how you instruct the `RetryPolicy` to respond to exceptions.
+By default, `Proteus.Retry` will take into account the _inheritance hierarchy_ for registered exceptions, meaning that all subclasses of any registered exception(s) are considered to be registered as well.  This grants you wide latitude in how you instruct the `RetryPolicy` to respond to exceptions.
 
 In the following example, this single line instructs `Proteus.Retry` that _all_ exceptions should be caught and retried because in .NET all exceptions must derive from the single `System.Exception` base class:
-```charp
+```csharp
 policy.RegisterRetriableException<Exception>();
 ```
 
