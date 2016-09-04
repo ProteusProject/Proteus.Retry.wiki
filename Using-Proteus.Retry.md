@@ -1,8 +1,6 @@
 See [the ReadMe in the Github Repo](https://github.com/ProteusProject/Proteus.Retry/blob/master/readme.md) for a quick getting-started guide.
 
-## Using Proteus.Retry ##
-
-### Constructing a Retry Instance ###
+## Constructing a Retry Instance ##
 The first step in using Proteus.Retry is to create a new instance of the `Retry` class which you will subsequently use to invoke your own method.  There are two available constructors for the `Retry` class, one zero-arg ctor and another that takes a `RetryPolicy` instance. 
 
 ```csharp
@@ -27,7 +25,7 @@ var policy = new RetryPolicy();
 retry.Policy = policy;
 ```
 
-### Using Retry ###
+## Using Retry ##
 For the sake of this (real-world) example, let's assume that you have the following class defined.  `MyServiceWrapper` contains a single method, `.DoWork(...)` that makes a remote call over the network to a service to return some value.  For the sake of our example, let's assume it uses .NET Remoting (so that we can assume that the type of Exceptions that might need to be retried are related to .NET Remoting), although the same principle applies to any other method that might experience transient failures.
 
 ```csharp
@@ -62,7 +60,7 @@ var result = retry.Invoke(() => myService.DoWork(200));
 //'result' now holds the return value from the myService.DoWork(...) invocation
 ```
 
-### Understanding Retry Program Flow ###
+## Understanding Retry Program Flow ##
 Its important to understand that `Retry` does not _inherently_ attempt to perform retries on e.g., background or other threads (although its entirely supported to invoke the _entirety_ of `Retry` on other threads; see [Working wth Threading and Async]() for more detail).
 
 When using `Retry` to invoke your method, _no matter how many times your method invocation is retried_, one of the following will be the (eventual) result:
@@ -84,7 +82,7 @@ As you can see from this list of possible outcomes, this design has several impa
 * Because unsuccessful cases all involve throwing exceptions, your calling code should consider a `try...catch` strategy to react to any unsuccessful outcomes as shown in the following section.
 
 
-### Exception Handing Invocation Pattern ###
+## Exception Handing Invocation Pattern ##
 Following is the common usage pattern of the recommended `try...catch` structure for interacting with `Retry`:
 
 ```csharp
